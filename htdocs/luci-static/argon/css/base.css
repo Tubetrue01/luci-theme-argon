@@ -1107,7 +1107,7 @@ input:not(.cbi-button, [type="button"], [type="submit"], [type="reset"]) {
 select:not([multiple="multiple"]):focus,
 input:not(.cbi-button, [type="button"], [type="submit"], [type="reset"]):focus,
 textarea:focus,
-.cbi-dropdown:focus {
+.cbi-dropdown:not(.btn, .cbi-button):focus {
   --control-border: var(--control-focus);
   border-color: var(--control-focus);
   box-shadow: var(--control-focus-shadow);
