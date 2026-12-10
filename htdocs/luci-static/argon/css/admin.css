@@ -2214,7 +2214,7 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   border-radius: var(--radius-small);
   background: transparent;
   color: inherit;
-  white-space: normal;
+  white-space: nowrap;
   overflow-wrap: break-word;
   cursor: pointer;
 }
