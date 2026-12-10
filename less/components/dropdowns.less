@@ -15,6 +15,14 @@
     overflow-wrap: anywhere;
   }
 
+  // Override LuCI's inline light-gray rgb(219, 219, 219) on the empty/unassigned zone badge.
+  > li[data-value=""] > .zonebadge,
+  .zonebadge[style*="--zone-color-rgb: 219, 219, 219"],
+  .zonebadge[style*="--zone-color-rgb:219,219,219"] {
+    background-color: transparent !important;
+    color: inherit !important;
+  }
+
   .ifacebadge {
     flex-wrap: wrap;
     gap: .375rem;
