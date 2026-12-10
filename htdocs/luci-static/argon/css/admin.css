@@ -7704,7 +7704,7 @@ pre.command-output {
     gap: var(--control-gap);
   }
   header .fill .container .flex1 .brand {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
   header .fill .container .status {
     flex: 0 1 auto;
