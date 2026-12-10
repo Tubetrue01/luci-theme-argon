@@ -81,7 +81,7 @@ function encode(v) {
 }
 
 export function accent_fill(color) {
-	color = normalize_hex(color) ?? '#5e72e4';
+	color = normalize_hex(color) ?? '#212121';
 	let l = luminance(color);
 	if (1.05 / (l + 0.05) >= 4.5)
 		return color;
@@ -110,7 +110,7 @@ function tone(seed, lightness, scale) {
 }
 
 export function dark_palette(color, custom) {
-	color = normalize_hex(color) ?? '#5e72e4';
+	color = normalize_hex(color) ?? '#212121';
 	let seed = oklab(color);
 	let fill = color;
 	if (!custom) {

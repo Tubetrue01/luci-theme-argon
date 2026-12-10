@@ -21,9 +21,11 @@
 
 .main-left {
     // Category colours are independent of success/warning status colours.
-    --menu-icon-system: @orange-500;
+    --menu-icon-system: @red-600;
     --menu-icon-services: @cyan-500;
-    --menu-icon-network: #8965e0;
+    --menu-icon-nas: @orange-600;
+    --menu-icon-network: @purple-500;
+    --menu-icon-vpn: @yellow-300;
     --menu-icon-muted: @neutral-400;
     --sidebar-width: 15rem;
     width: var(--sidebar-width);
@@ -42,8 +44,8 @@
 
         .brand {
             display: block;
-            margin: 0 2rem;
-            font-size: 1.8rem;
+            margin: 0;
+            font-size: 2.0rem;
             font-family: "TypoGraphica";
             color: var(--sidebar-brand-color);
             text-decoration: none;
@@ -129,8 +131,9 @@
 
             .menu-icon[data-icon="system"] { color: var(--menu-icon-system); }
             .menu-icon[data-icon="services"] { color: var(--menu-icon-services); }
-            .menu-icon[data-icon="network"],
-            .menu-icon[data-icon="vpn"] { color: var(--menu-icon-network); }
+            .menu-icon[data-icon="nas"] { color: var(--menu-icon-nas); }
+            .menu-icon[data-icon="network"]{ color: var(--menu-icon-network); }
+            .menu-icon[data-icon="vpn"] { color: var(--menu-icon-vpn); }
             .menu-icon[data-icon="logout"] { color: var(--menu-icon-muted); }
 
             &.active .menu-icon {
@@ -361,6 +364,10 @@ header {
     width: 100%;
     padding: 0;
     color: var(--header-color);
+    --poll-status-active: var(--white);
+    --poll-status-txt-active: var(--primary);
+    --poll-status-inactive: var(--red);
+    --poll-status-txt-inactive: var(--white);
 
     // Primary background modifier
     &.bg-primary {
@@ -475,12 +482,13 @@ header {
             }
 
             span[data-style="active"] {
-                background-color: var(--success-bg);
+                color: var(--poll-status-txt-active);
+                background-color: var(--poll-status-active);
             }
 
             span[data-style="inactive"] {
-                color: var(--text-on-accent);
-                background-color: var(--status-neutral-bg);
+                color: var(--poll-status-txt-inactive);
+                background-color: var(--poll-status-inactive);
             }
         }
     }
@@ -502,6 +510,7 @@ header .showSide {
 // ==========================================================================
 
 footer {
+    display: none;
     padding: 1rem;
     font-size: 0.875rem;
     color: #aaa;

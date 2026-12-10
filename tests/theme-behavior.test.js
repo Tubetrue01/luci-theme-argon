@@ -160,9 +160,9 @@ const configResult = '{mode, primary, dark_primary, blur_radius, blur_radius_dar
 test('shared head uses safe defaults for missing and invalid settings', () => {
 	const empty = runUcodeSnippet('ucode/template/themes/argon/head.ut', 'function validColor', '\n-%}', configSetup, configResult);
 	assert.deepEqual(empty, {
-		mode: 'normal', primary: '#5e72e4', dark_primary: '#5a6cc5',
+		mode: 'normal', primary: '#212121', dark_primary: '#5a6cc5',
 		blur_radius: '10', blur_radius_dark: '10',
-		blur_opacity: '0.5', blur_opacity_dark: '0.5', bar_color: '#5e72e4'
+		blur_opacity: '0.5', blur_opacity_dark: '0.5', bar_color: '#212121'
 	});
 	assert.deepEqual(runUcodeSnippet('ucode/template/themes/argon/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {}, false), empty);
 	const invalid = runUcodeSnippet('ucode/template/themes/argon/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {

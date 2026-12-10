@@ -22,8 +22,8 @@
  */
 :root {
   color-scheme: light;
-  --light-primary: #5e72e4;
-  --light-accent-fill: #596cd9;
+  --light-primary: #212121;
+  --light-accent-fill: var(--light-primary);
   --dark-primary: #5a6cc5;
   --dark-accent-fill: var(--dark-primary);
   --dark-link-color: #b0c1ff;
@@ -46,7 +46,7 @@
   --success: #2dce89;
   --info: #11cdef;
   --warning: #fb6340;
-  --danger: #f5365c;
+  --danger: #ff0080;
   --error-text: #ffd600;
   --strength-weak-text: #b42318;
   --strength-medium-text: #805600;
@@ -128,9 +128,9 @@
   --iface-head-bg: #eee;
   --iface-head-text: var(--text-strong);
   --iface-body-bg: transparent;
-  --iface-border: 0;
+  --iface-border: 1px solid var(--control-border);
   --badge-bg: #eee;
-  --label-bg: #bfbfbf;
+  --label-bg: var(--primary);
   --dropdown-text: var(--text-strong);
   --dropdown-selected-text: var(--text-strong);
   --dropdown-selected-bg: #e8ecff;
@@ -143,7 +143,7 @@
   --wallpaper-alpha-floor: 0.8;
   --login-text: #101828;
   --login-input-border: #fff;
-  --positive-bg: var(--primary-button-bg);
+  --positive-bg: #007fff;
   --danger-bg: var(--danger);
   --success-bg: var(--success);
   --feedback-text: inherit;
@@ -197,6 +197,7 @@
   --red: var(--danger);
   --orange: #fb6340;
   --yellow: var(--error-text);
+  --blue: #007fff;
   --green: var(--success);
   --teal: var(--info);
   --white: #fff;
@@ -299,7 +300,7 @@
   --wallpaper-alpha-floor: 0.75;
   --login-text: #adb5bd;
   --login-input-border: #adb5bd;
-  --danger-bg: #c73850;
+  --danger-bg: #ff0080;
   --success-bg: #028453;
   --feedback-text: var(--text-on-accent);
   --negative-bg: var(--danger-bg);
@@ -438,7 +439,7 @@
     --wallpaper-alpha-floor: 0.75;
     --login-text: #adb5bd;
     --login-input-border: #adb5bd;
-    --danger-bg: #c73850;
+    --danger-bg: #ff0080;
     --success-bg: #028453;
     --feedback-text: var(--text-on-accent);
     --negative-bg: var(--danger-bg);
@@ -500,7 +501,7 @@
 }
 :root {
   --radius-small: 0.25rem;
-  --radius-control: 0.375rem;
+  --radius-control: 0.6rem;
   --radius-menu: 0.5rem;
   --radius-panel: 0.5rem;
   --radius-card: 0.75rem;
@@ -1249,7 +1250,7 @@ body.argon-wallpaper #maincontent {
 }
 .login-page .login-container {
   --login-inset: 3.125rem;
-  --login-logo-size: 3.125rem;
+  --login-logo-size: 8.375rem;
   --login-logo-gap: 1.5625rem;
   position: relative;
   z-index: 10;
@@ -1278,25 +1279,29 @@ body.argon-wallpaper #maincontent {
 .login-page .login-form .brand {
   display: flex;
   flex: 0 0 auto;
+  flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: var(--login-logo-gap);
   width: 100%;
-  padding: 3.125rem var(--login-inset) 0;
-  color: var(--login-text);
+  padding: 4rem var(--login-inset) 1.5rem;
+  color: var(--primary);
   text-decoration: none;
 }
 .login-page .login-form .brand .icon {
   flex: 0 0 auto;
   width: var(--login-logo-size);
-  height: var(--login-logo-size);
+  height: auto;
   object-fit: contain;
 }
 .login-page .login-form .brand .brand-text {
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: "TypoGraphica";
-  font-size: 1.25rem;
+  font-size: 2.4rem;
   font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
 }
 .login-page .login-form .form-login {
   display: flex;
@@ -1304,7 +1309,7 @@ body.argon-wallpaper #maincontent {
   gap: 1.5rem;
   width: 100%;
   min-width: 0;
-  margin-block: auto;
+  margin-block: 1rem;
   padding-block: 2rem;
   padding-inline: var(--login-inset);
 }
@@ -1395,7 +1400,7 @@ body.argon-wallpaper #maincontent {
   width: 100% !important;
   min-height: 50px;
   height: auto;
-  margin: 0;
+  margin: 2rem 0 2rem 0;
   padding: 0.75rem 1rem;
   font-size: 15px;
   font-weight: 600;
@@ -1413,37 +1418,7 @@ body.argon-wallpaper #maincontent {
   outline-offset: 3px;
 }
 .login-page footer {
-  position: static;
-  width: 100%;
-  min-width: 0;
-  margin-block-start: auto;
-  padding: 1.5rem var(--login-inset);
-  color: var(--login-text);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  text-align: center;
-  white-space: normal;
-  overflow: visible;
-  overflow-wrap: anywhere;
-}
-.login-page footer .login-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 1rem;
-  margin-bottom: 0.375rem;
-}
-.login-page footer a {
-  color: inherit;
-}
-.login-page footer a:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-@media (hover: hover) {
-  .login-page footer a:hover {
-    text-decoration: underline;
-  }
+  display: none;
 }
 @media screen and (max-width: 480px) {
   .login-page .login-container {
@@ -1457,8 +1432,8 @@ body.argon-wallpaper #maincontent {
 }
 .login-page[data-login-style="centered"] .login-container {
   --login-inset: 2rem;
-  --login-logo-size: 2.5rem;
-  --login-logo-gap: 1rem;
+  --login-logo-size: 7.5rem;
+  --login-logo-gap: 0.5rem;
   width: 26rem;
   min-height: 0;
   margin: auto 0;
@@ -1488,11 +1463,11 @@ body.argon-wallpaper #maincontent {
 .cbi-button,
 input:where([type="button"], [type="submit"], [type="reset"]),
 .item::after {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   line-height: 1.25rem;
   display: inline-block;
   width: auto !important;
-  padding: 0.5rem 0.75rem;
+  padding: 0.3rem 0.7rem;
   cursor: pointer;
   -webkit-user-select: none;
   -moz-user-select: none;

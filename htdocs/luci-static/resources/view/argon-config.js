@@ -1,7 +1,6 @@
 'use strict';
 'require form';
 'require argon.branding as branding';
-'require argon.updates as updates';
 'require fs';
 'require rpc';
 'require uci';
@@ -105,7 +104,6 @@ return view.extend({
 				return [];
 			}),
 			branding.load(),
-			updates.load()
 		]);
 	},
 
@@ -114,9 +112,6 @@ return view.extend({
 
 		m = new form.Map('argon', _('Argon theme configuration'),
 			_('Here you can set the blur and transparency of the login page of argon theme, and manage the background pictures and videos.'));
-
-		s = m.section(form.TypedSection);
-		s.render = function() { return updates.render(data[4], this.map); };
 
 		s = m.section(form.TypedSection, 'global', _('Theme configuration'));
 		s.addremove = false;
@@ -204,8 +199,8 @@ return view.extend({
 			return node;
 		};
 
-		o = s.option(ColorValue, 'primary', _('Primary color'), _('A HEX color (default: #5e72e4).'));
-		o.default = '#5e72e4';
+		o = s.option(ColorValue, 'primary', _('Primary color'), _('A HEX color (default: #212121).'));
+		o.default = '#212121';
 		o.rmempty = false;
 
 		o = s.option(form.ListValue, 'transparency', _('Login panel opacity'),

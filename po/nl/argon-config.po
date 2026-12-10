@@ -23,8 +23,8 @@ msgid "A HEX Color (default: #483d8b)."
 msgstr "Een HEX-kleur (standaard: #483d8b)."
 
 #: htdocs/luci-static/resources/view/argon-config.js:190
-msgid "A HEX color (default: #5e72e4)."
-msgstr "Een HEX-kleur (standaard: #5e72e4)."
+msgid "A HEX color (default: #212121)."
+msgstr "Een HEX-kleur (standaard: #212121)."
 
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"

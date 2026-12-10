@@ -16,7 +16,7 @@ msgid "A HEX Color (default: #483d8b)."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/argon-config.js:190
-msgid "A HEX color (default: #5e72e4)."
+msgid "A HEX color (default: #212121)."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/argon-config.js:315

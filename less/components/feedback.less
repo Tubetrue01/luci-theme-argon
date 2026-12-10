@@ -189,27 +189,34 @@
 }
 
 #maincontent > .alert-message {
-  // LuCI inserts notification banners before the view container.
-  position: static;
-  width: auto;
-  left: auto;
-  top: auto;
-  transform: none;
-  z-index: auto;
-  margin: 0 var(--page-gutter) var(--section-gap);
-  flex-wrap: wrap;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9000;
+  width: min(90vw, 24rem);
+  min-height: 4.5rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: var(--field-gap);
+  justify-content: space-between;
+  gap: 1.5rem;
   line-height: 1.5;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-dialog) !important;
+  background-color: var(--surface-raised);
+  color: var(--text-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
 
   &.spinning {
-    // The icon follows the message when actions wrap below it on narrow screens.
     display: grid !important;
     grid-template-columns: var(--spinner-size) minmax(0, 1fr) auto;
     align-items: center;
     column-gap: var(--action-gap);
-    padding: var(--field-gap) var(--section-inset) !important;
-    position: relative;
+    padding: 1.25rem 1.5rem !important;
+    position: fixed;
 
     &::before {
       position: static;
@@ -227,16 +234,6 @@
       grid-column: 3;
       grid-row: 1;
     }
-
-    @media screen and (max-width: 600px) {
-      grid-template-columns: var(--spinner-size) minmax(0, 1fr);
-
-      > div:last-child {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: end;
-      }
-    }
   }
 
   > div {
@@ -246,24 +243,37 @@
 
   > div:first-child > * {
     margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
 
     + * {
-      margin-top: .75rem;
+      margin-top: 0.5rem;
+      font-weight: 400;
     }
   }
 
   h4 {
-    padding: .5rem .75rem;
+    padding: 0;
+    background: none;
+    color: inherit;
   }
 
   .btn {
-    max-width: 100%;
-    white-space: normal;
-  }
+    flex-shrink: 0;
+    padding: 0.45rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: @neutral-0;
+    background-color: @blue-600;
+    border: 0;
+    border-radius: var(--radius-control);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
 
-  @media screen and (max-width: 600px) {
-    flex-direction: column;
-    align-items: stretch;
+    &:hover {
+      opacity: 0.88;
+    }
   }
 }
 

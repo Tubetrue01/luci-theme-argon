@@ -88,8 +88,8 @@ test('application and login pair white accents with readable fills across defaul
 		const defaultFill = css.match(/--light-accent-fill: (#[0-9a-f]{6});/)[1];
 		for (const entry of ['application', 'sysauth']) {
 			for (const [primary, color, fill] of [
-				[undefined, '#5e72e4', defaultFill], ['#5E72E4', '#5E72E4', defaultFill],
-				['invalid', '#5e72e4', defaultFill], ['#fff', '#fff', '#757575'],
+				[undefined, '#212121', defaultFill], ['#5E72E4', '#5E72E4', defaultFill],
+				['invalid', '#212121', defaultFill], ['#fff', '#fff', '#757575'],
 				['#123456', '#123456', '#123456']
 			]) {
 				const { html } = renderer.render(entry, { settings: { primary } });
